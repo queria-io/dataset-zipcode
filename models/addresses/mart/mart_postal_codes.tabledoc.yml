@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 全国郵便番号データ
-description: |-
-  郵便番号（新・旧）と都道府県・市区町村・町域の名称、全国地方公共団体コード、複数郵便番号・丁目の有無などのフラグです。
+title:
+  ja: 全国郵便番号データ
+  en: Postal codes nationwide
+description:
+  ja: |-
+    郵便番号（新・旧）、都道府県・市区町村・町域の名称、全国地方公共団体コード、複数郵便番号・丁目の有無などのフラグを収録しています。
 
-  - 1 つの郵便番号が複数の町域にまたがると複数行になります。郵便番号は一意ではありません
-  - 町域が「以下に掲載がない場合」の行は、その市区町村の既定の郵便番号です
+    - 1 つの郵便番号が複数の町域にまたがると、複数の行になります。郵便番号は一意ではありません
+    - 町域が「以下に掲載がない場合」の行は、その市区町村の既定の郵便番号です
+  en: |-
+    Postal codes (new and old), the names of prefectures, cities, and town areas, local government codes, and flags such as whether a town has multiple postal codes or chome.
+
+    - When one postal code spans several town areas, it has several rows, so postal codes are not unique.
+    - A row whose town area is "以下に掲載がない場合" ("if not listed below") is the default postal code of that city.
 topics:
   - 郵便番号
   - 住所
