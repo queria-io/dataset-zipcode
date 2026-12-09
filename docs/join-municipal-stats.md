@@ -19,7 +19,7 @@ WHERE postal_code = '1500041'
 
 ## 市区町村統計に JOIN する
 
-e-Stat の市区町村統計(`e_stat.ssds.*`)は5桁の市区町村コードを `area` 列に持ちます。郵便番号1つから、その市区町村の総人口と世帯数を引いてみます。
+e-Stat の市区町村統計(`e_stat.social_demographic_statistics.*`)は5桁の市区町村コードを `area_code` 列に持ちます。郵便番号1つから、その市区町村の総人口と世帯数を引いてみます。
 
 ```sql
 SELECT
@@ -28,8 +28,8 @@ SELECT
   MAX(CASE WHEN p.item_name = 'A1101_総人口' THEN p.value END) AS population,
   MAX(CASE WHEN p.item_name = 'A7101_世帯数' THEN p.value END) AS households
 FROM zipcode.addresses.postal_codes z
-JOIN e_stat.ssds.a_municipal_population p
-  ON substr(z.local_government_code, 1, 5) = p.area AND p.year = 2020
+JOIN e_stat.social_demographic_statistics.population_and_households_by_city_annual p
+  ON substr(z.local_government_code, 1, 5) = p.area_code AND p.year = 2020
 WHERE z.postal_code = '1500041'
 GROUP BY ALL
 ```
