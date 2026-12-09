@@ -12,14 +12,14 @@ topics:
 sources:
   - utf-zip
 columns:
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     description: JIS X0401, X0402 (6桁、チェックディジット付き)
     entity: city
-  - name: old_zipcode
+  - name: old_postal_code
     title: 旧郵便番号
     description: 5桁
-  - name: zipcode
+  - name: postal_code
     title: 郵便番号
     description: 7桁
     entity: postal_code
@@ -35,10 +35,10 @@ columns:
     title: 市区町村名漢字
   - name: town
     title: 町域名漢字
-  - name: has_multiple_zipcodes
+  - name: has_multiple_postal_codes
     title: 一町域複数郵便番号フラグ
     description: 0/1
-  - name: has_koaza_banchi
+  - name: is_numbered_by_small_administrative_unit
     title: 小字毎番地フラグ
     description: 0/1
   - name: has_chome
