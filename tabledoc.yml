@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: zipcode
-title: 郵便番号データ
-description: |-
-  日本郵便が公開する全国の郵便番号と、都道府県・市区町村・町域の名称（漢字・カナ）、全国地方公共団体コードの対応です。
+title:
+  ja: 郵便番号データ
+  en: Postal Code Data
+description:
+  ja: |-
+    日本郵便が公開する全国の郵便番号を、都道府県・市区町村・町域の名称（漢字・カナ）と全国地方公共団体コードに対応付けたデータです。
 
-  出典：日本郵便「郵便番号データダウンロード」を加工して作成。
+    出典：日本郵便「郵便番号データダウンロード」を加工して作成。
+  en: |-
+    Postal codes across Japan published by Japan Post, matched to the names of prefectures, cities, and town areas (in kanji and kana) and to local government codes.
+
+    Source: Japan Post, "Postal Code Data Download", processed by Queria.
 image: cover.png
 topics:
   - 郵便番号
