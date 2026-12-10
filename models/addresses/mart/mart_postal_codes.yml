@@ -1,17 +1,17 @@
 version: 2
 
 models:
-  - name: mart_zipcode
+  - name: mart_postal_codes
     access: public
     config:
       contract:
         enforced: true
     columns:
-      - name: lg_code
+      - name: local_government_code
         data_type: VARCHAR
-      - name: old_zipcode
+      - name: old_postal_code
         data_type: VARCHAR
-      - name: zipcode
+      - name: postal_code
         data_type: VARCHAR
       - name: prefecture_kana
         data_type: VARCHAR
@@ -25,9 +25,9 @@ models:
         data_type: VARCHAR
       - name: town
         data_type: VARCHAR
-      - name: has_multiple_zipcodes
+      - name: has_multiple_postal_codes
         data_type: INTEGER
-      - name: has_koaza_banchi
+      - name: is_numbered_by_small_administrative_unit
         data_type: INTEGER
       - name: has_chome
         data_type: INTEGER

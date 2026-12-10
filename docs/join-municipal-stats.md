@@ -7,30 +7,30 @@ order: 1
 
 ## 郵便番号から住所と自治体コードを引く
 
-`mart_zipcode` は郵便番号(ハイフンなし7桁)をキーに、住所と `lg_code`(全国地方公共団体コード)を返します。
+`postal_codes` は郵便番号(ハイフンなし7桁)をキーに、住所と `local_government_code`(全国地方公共団体コード)を返します。
 
 ```sql
-SELECT zipcode, prefecture, city, town, lg_code
-FROM zipcode.main.mart_zipcode
-WHERE zipcode = '1500041'
+SELECT postal_code, prefecture, city, town, local_government_code
+FROM zipcode.addresses.postal_codes
+WHERE postal_code = '1500041'
 ```
 
-`lg_code` は6桁で、末尾の1桁は検査数字です。統計データセット側の市区町村コードは検査数字を除いた5桁なので、結合するときは `substr(lg_code, 1, 5)` で先頭5桁を取り出します。
+`local_government_code` は6桁で、末尾の1桁は検査数字です。統計データセット側の市区町村コードは検査数字を除いた5桁なので、結合するときは `substr(local_government_code, 1, 5)` で先頭5桁を取り出します。
 
 ## 市区町村統計に JOIN する
 
-e-Stat の市区町村統計(`e_stat.ssds.*`)は5桁の市区町村コードを `area` 列に持ちます。郵便番号1つから、その市区町村の総人口と世帯数を引いてみます。
+e-Stat の市区町村統計(`e_stat.social_demographic_statistics.*`)は5桁の市区町村コードを `area_code` 列に持ちます。郵便番号1つから、その市区町村の総人口と世帯数を引いてみます。
 
 ```sql
 SELECT
-  z.zipcode,
+  z.postal_code,
   z.prefecture || z.city AS municipality,
   MAX(CASE WHEN p.item_name = 'A1101_総人口' THEN p.value END) AS population,
   MAX(CASE WHEN p.item_name = 'A7101_世帯数' THEN p.value END) AS households
-FROM zipcode.main.mart_zipcode z
-JOIN e_stat.ssds.a_municipal_population p
-  ON substr(z.lg_code, 1, 5) = p.area AND p.year = 2020
-WHERE z.zipcode = '1500041'
+FROM zipcode.addresses.postal_codes z
+JOIN e_stat.social_demographic_statistics.population_and_households_by_city_annual p
+  ON substr(z.local_government_code, 1, 5) = p.area_code AND p.year = 2020
+WHERE z.postal_code = '1500041'
 GROUP BY ALL
 ```
 
@@ -46,16 +46,16 @@ CREATE TABLE customers AS FROM read_csv('customers.csv');
 
 -- 郵便番号→市区町村コードの対応表は DISTINCT で1対1にしてから結合する
 WITH zip_to_city AS (
-  SELECT DISTINCT zipcode, substr(lg_code, 1, 5) AS city_code,
+  SELECT DISTINCT postal_code, substr(local_government_code, 1, 5) AS city_code,
          prefecture || city AS municipality
-  FROM zipcode.main.mart_zipcode
+  FROM zipcode.addresses.postal_codes
 )
 SELECT
   z.city_code,
   z.municipality,
   COUNT(*) AS customers
 FROM customers c
-JOIN zip_to_city z ON replace(c.zipcode, '-', '') = z.zipcode
+JOIN zip_to_city z ON replace(c.zipcode, '-', '') = z.postal_code
 GROUP BY ALL
 ORDER BY customers DESC;
 ```
@@ -64,4 +64,4 @@ ORDER BY customers DESC;
 
 ## 応用: 顧客カバー率を出す
 
-名寄せした顧客数を市区町村人口で割れば、「人口あたりの顧客カバー率」が市区町村別に出せます。世帯向けサービスなら世帯数(`A7101_世帯数`)を分母にします。政令指定都市の `lg_code` は区単位なので、区別の集計がそのまま得られます。
+名寄せした顧客数を市区町村人口で割れば、「人口あたりの顧客カバー率」が市区町村別に出せます。世帯向けサービスなら世帯数(`A7101_世帯数`)を分母にします。政令指定都市の `local_government_code` は区単位なので、区別の集計がそのまま得られます。
