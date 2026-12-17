@@ -19,3 +19,7 @@ SELECT 'unexpected', * FROM unexpected
 UNION ALL
 SELECT 'invalid postal_code', * FROM published_rows
 WHERE postal_code IS NULL OR NOT regexp_full_match(postal_code, '[0-9]{7}')
+UNION ALL
+SELECT 'invalid old_postal_code', * FROM published_rows
+WHERE old_postal_code IS NULL
+   OR NOT regexp_full_match(old_postal_code, '[0-9]{3}([0-9]{2}| {2})')
