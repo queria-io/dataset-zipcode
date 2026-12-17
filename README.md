@@ -14,7 +14,7 @@
 | 列 | 内容 |
 | --- | --- |
 | `postal_code` | 郵便番号（ハイフンなし 7 桁） |
-| `old_postal_code` | 旧郵便番号（5 桁） |
+| `old_postal_code` | 旧郵便番号（半角数字 5 桁、または半角数字 3 桁と末尾の半角スペース 2 つ） |
 | `local_government_code` | 全国地方公共団体コード（6 桁） |
 | `prefecture` / `city` / `town` | 都道府県 / 市区町村 / 町域（漢字） |
 | `prefecture_kana` / `city_kana` / `town_kana` | 都道府県 / 市区町村 / 町域（カナ） |
@@ -42,3 +42,15 @@ WHERE postal_code = '1910011';
 - 1 つの郵便番号が複数の町域にまたがると複数行になります。郵便番号で結合するときは、`local_government_code` の重複を除くか `has_multiple_towns` を確認してください
 - 町域が「以下に掲載がない場合」の行は、その市区町村の既定の郵便番号です
 - 事業所の個別郵便番号は収録していません
+
+## テスト
+
+PR と main への push で、GitHub Actions が次のコマンドを実行します。ローカルでも同じコマンドで実行できます。
+
+```sh
+uv run --frozen python -B -m unittest discover -s tests
+```
+
+合成 CSV を DuckDB で公開テーブルの形式に変換し、列の型と順序を dbt の契約と照合します。元データの取得や公開は行いません。
+
+`tests/postal_codes.sql` は郵便番号が半角数字 7 桁で、旧郵便番号が上記の 5 文字の形式に合うことを確認します。同じ郵便番号の複数町域や重複行も含めて入力と出力を照合します。Python のテストでは、不正な旧郵便番号をこの SQL が検出することも確認します。
