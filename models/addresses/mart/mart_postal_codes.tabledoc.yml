@@ -21,43 +21,83 @@ sources:
   - utf-zip
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: JIS X0401, X0402 (6桁、チェックディジット付き)
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: JIS X0401, X0402 (6桁、チェックディジット付き)
+      en: JIS X0401, X0402 (6 digits, with check digit)
     entity: city
   - name: old_postal_code
-    title: 旧郵便番号
-    description: 5桁
+    title:
+      ja: 旧郵便番号
+      en: Old postal code
+    description:
+      ja: 5桁
+      en: 5 digits
   - name: postal_code
-    title: 郵便番号
-    description: 7桁
+    title:
+      ja: 郵便番号
+      en: Postal code
+    description:
+      ja: 7桁
+      en: 7 digits
     entity: postal_code
   - name: prefecture_kana
-    title: 都道府県名カタカナ
+    title:
+      ja: 都道府県名カタカナ
+      en: Prefecture name in katakana
   - name: city_kana
-    title: 市区町村名カタカナ
+    title:
+      ja: 市区町村名カタカナ
+      en: Municipality name in katakana
   - name: town_kana
-    title: 町域名カタカナ
+    title:
+      ja: 町域名カタカナ
+      en: Town area name in katakana
   - name: prefecture
-    title: 都道府県名漢字
+    title:
+      ja: 都道府県名漢字
+      en: Prefecture name in kanji
   - name: city
-    title: 市区町村名漢字
+    title:
+      ja: 市区町村名漢字
+      en: Municipality name in kanji
   - name: town
-    title: 町域名漢字
+    title:
+      ja: 町域名漢字
+      en: Town area name in kanji
   - name: has_multiple_postal_codes
-    title: 一町域複数郵便番号フラグ
+    title:
+      ja: 一町域複数郵便番号フラグ
+      en: Flag for a town area with multiple postal codes
     description: 0/1
   - name: is_numbered_by_small_administrative_unit
-    title: 小字毎番地フラグ
+    title:
+      ja: 小字毎番地フラグ
+      en: Flag for lot numbering by koaza
     description: 0/1
   - name: has_chome
-    title: 丁目有無フラグ
+    title:
+      ja: 丁目有無フラグ
+      en: Flag for the presence of chome
     description: 0/1
   - name: has_multiple_towns
-    title: 複数町域フラグ
+    title:
+      ja: 複数町域フラグ
+      en: Flag for multiple town areas
     description: 0/1
   - name: update_status
-    title: 更新表示
-    description: 0=変更なし、1=変更あり、2=廃止
+    title:
+      ja: 更新表示
+      en: Update indicator
+    description:
+      ja: 0=変更なし、1=変更あり、2=廃止
+      en: 0=変更なし (no change), 1=変更あり (changed), 2=廃止 (abolished)
   - name: update_reason
-    title: 変更理由
-    description: 0=変更なし、1=市政施行、2=住居表示、3=区画整理、4=郵便区調整、5=訂正、6=廃止
+    title:
+      ja: 変更理由
+      en: Reason for change
+    description:
+      ja: 0=変更なし、1=市政施行、2=住居表示、3=区画整理、4=郵便区調整、5=訂正、6=廃止
+      en: 0=変更なし (no change), 1=市政施行 (incorporation as a city), 2=住居表示 (residential address indication), 3=区画整理 (land readjustment), 4=郵便区調整 (postal district adjustment), 5=訂正 (correction), 6=廃止 (abolished)
