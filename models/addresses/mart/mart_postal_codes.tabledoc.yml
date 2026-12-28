@@ -17,6 +17,7 @@ topics:
   - 郵便番号
   - 住所
   - 日本郵便
+primary_key: [local_government_code, postal_code, town, town_kana]
 sources:
   - utf-zip
 columns:
