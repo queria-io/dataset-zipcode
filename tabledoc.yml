@@ -14,9 +14,14 @@ description:
     Source: Japan Post, "Postal Code Data Download", processed by Queria.
 image: cover.png
 topics:
-  - 郵便番号
-  - 住所
-  - 日本郵便
+  ja:
+    - 郵便番号
+    - 住所
+    - 日本郵便
+  en:
+    - postal codes
+    - addresses
+    - Japan Post
 synonyms:
   - 郵便番号
   - 〒
