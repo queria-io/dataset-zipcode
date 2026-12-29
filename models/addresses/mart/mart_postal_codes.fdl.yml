@@ -1,0 +1,117 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: addresses.postal_codes
+title:
+  ja: 全国郵便番号データ
+  en: Postal codes nationwide
+description:
+  ja: '郵便番号（新・旧）、都道府県・市区町村・町域の名称、全国地方公共団体コード、複数郵便番号・丁目の有無などのフラグを収録しています。
+
+
+    - 1 つの郵便番号が複数の町域にまたがると、複数の行になります。郵便番号は一意ではありません
+
+    - 町域が「以下に掲載がない場合」の行は、その市区町村の既定の郵便番号です'
+  en: 'Postal codes (new and old), the names of prefectures, cities, and town areas,
+    local government codes, and flags such as whether a town has multiple postal codes
+    or chome.
+
+
+    - When one postal code spans several town areas, it has several rows, so postal
+    codes are not unique.
+
+    - A row whose town area is "以下に掲載がない場合" ("if not listed below") is the default
+    postal code of that city.'
+topics:
+- 郵便番号
+- 住所
+- 日本郵便
+primary_key:
+- local_government_code
+- postal_code
+- town
+- town_kana
+sources:
+- utf-zip
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  description:
+    ja: JIS X0401, X0402 (6桁、チェックディジット付き)
+    en: JIS X0401, X0402 (6 digits, with check digit)
+  entity: jp.city
+- name: old_postal_code
+  title:
+    ja: 旧郵便番号
+    en: Old postal code
+  description:
+    ja: 5桁
+    en: 5 digits
+- name: postal_code
+  title:
+    ja: 郵便番号
+    en: Postal code
+  description:
+    ja: 7桁
+    en: 7 digits
+  entity: jp.postal_code
+- name: prefecture_kana
+  title:
+    ja: 都道府県名カタカナ
+    en: Prefecture name in katakana
+- name: city_kana
+  title:
+    ja: 市区町村名カタカナ
+    en: Municipality name in katakana
+- name: town_kana
+  title:
+    ja: 町域名カタカナ
+    en: Town area name in katakana
+- name: prefecture
+  title:
+    ja: 都道府県名漢字
+    en: Prefecture name in kanji
+- name: city
+  title:
+    ja: 市区町村名漢字
+    en: Municipality name in kanji
+- name: town
+  title:
+    ja: 町域名漢字
+    en: Town area name in kanji
+- name: has_multiple_postal_codes
+  title:
+    ja: 一町域複数郵便番号フラグ
+    en: Flag for a town area with multiple postal codes
+  description: 0/1
+- name: is_numbered_by_small_administrative_unit
+  title:
+    ja: 小字毎番地フラグ
+    en: Flag for lot numbering by koaza
+  description: 0/1
+- name: has_chome
+  title:
+    ja: 丁目有無フラグ
+    en: Flag for the presence of chome
+  description: 0/1
+- name: has_multiple_towns
+  title:
+    ja: 複数町域フラグ
+    en: Flag for multiple town areas
+  description: 0/1
+- name: update_status
+  title:
+    ja: 更新表示
+    en: Update indicator
+  description:
+    ja: 0=変更なし、1=変更あり、2=廃止
+    en: 0=変更なし (no change), 1=変更あり (changed), 2=廃止 (abolished)
+- name: update_reason
+  title:
+    ja: 変更理由
+    en: Reason for change
+  description:
+    ja: 0=変更なし、1=市政施行、2=住居表示、3=区画整理、4=郵便区調整、5=訂正、6=廃止
+    en: 0=変更なし (no change), 1=市政施行 (incorporation as a city), 2=住居表示 (residential
+      address indication), 3=区画整理 (land readjustment), 4=郵便区調整 (postal district adjustment),
+      5=訂正 (correction), 6=廃止 (abolished)
