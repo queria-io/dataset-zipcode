@@ -1,0 +1,63 @@
+{
+  "name": "zipcode",
+  "title": {
+    "ja": "郵便番号データ",
+    "en": "Postal Code Data"
+  },
+  "description": {
+    "ja": "日本郵便が公開する全国の郵便番号を、都道府県・市区町村・町域の名称（漢字・カナ）と全国地方公共団体コードに対応付けたデータです。\n\n出典：日本郵便「郵便番号データダウンロード」を加工して作成。",
+    "en": "Postal codes across Japan published by Japan Post, matched to the names of prefectures, cities, and town areas (in kanji and kana) and to local government codes.\n\nSource: Japan Post, \"Postal Code Data Download\", processed by Queria."
+  },
+  "image": "cover.png",
+  "topics": {
+    "ja": [
+      "郵便番号",
+      "住所",
+      "日本郵便"
+    ],
+    "en": [
+      "postal codes",
+      "addresses",
+      "Japan Post"
+    ]
+  },
+  "synonyms": [
+    "郵便番号",
+    "〒",
+    "住所マスタ",
+    "KEN_ALL"
+  ],
+  "language": "ja",
+  "licenses": [
+    "JP-JAPANPOST-ZIPCODE"
+  ],
+  "sources": [
+    {
+      "id": "utf-zip",
+      "title": "郵便番号データダウンロード（日本郵便）",
+      "url": "https://www.post.japanpost.jp/zipcode/dl/utf-zip.html"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "post",
+      "title": "日本郵便株式会社",
+      "url": "https://www.post.japanpost.jp/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "spatial_coverage": [
+    "JP"
+  ],
+  "update_frequency": "monthly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2afbf-070a-7687-9652-4fb37682cccf",
+  "repository": "https://github.com/queria-io/dataset-zipcode",
+  "fdl:undescribed": "hidden",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
