@@ -4,12 +4,14 @@ import zipfile
 from contextlib import chdir
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import duckdb
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from main import extract
+from main import extract, main
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,6 +31,31 @@ def office_zip():
 
 
 class PostalAddresses(unittest.TestCase):
+    @patch("main.download")
+    @patch("main.dbtRunner")
+    def test_requires_reconciliation_before_docs(self, runner, _download):
+        for status in ("pass", "fail", "skipped", None):
+            with self.subTest(status=status):
+                calls = []
+
+                def invoke(args):
+                    calls.append(args)
+                    tests = [] if status is None else [SimpleNamespace(status=status)]
+                    return SimpleNamespace(
+                        success=args[0] != "test" or status != "fail",
+                        result=SimpleNamespace(results=tests),
+                    )
+
+                runner.return_value.invoke.side_effect = invoke
+                if status == "pass":
+                    main()
+                    self.assertEqual(calls[-1], ["docs", "generate"])
+                else:
+                    with self.assertRaises(SystemExit):
+                        main()
+                    self.assertNotIn(["docs", "generate"], calls)
+                self.assertEqual(calls[2], ["test", "--select", "path:tests/postal_addresses.sql"])
+
     def test_candidates(self):
         with TemporaryDirectory() as folder, chdir(folder), duckdb.connect() as db:
             extract(office_zip(), "jigyosyo.csv", "cp932")

@@ -22,3 +22,6 @@ WHERE postal_code IS NULL OR NOT regexp_full_match(postal_code, '[0-9]{7}')
    OR local_government_code IS NULL OR NOT regexp_full_match(local_government_code, '[0-9]{6}')
    OR prefecture IS NULL OR city IS NULL
    OR (kind <> 'area' AND office_name IS NULL)
+UNION ALL
+SELECT 'unknown_office_revision', postal_code FROM {{ ref('raw_postal_offices') }}
+WHERE revision IS NULL OR revision NOT IN ('0', '1', '5')

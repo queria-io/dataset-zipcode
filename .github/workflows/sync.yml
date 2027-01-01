@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 19 1 * *" # 毎月1日 04:00 JST
+    - cron: "17 10 * * *" # 毎日 19:17 JST に町域と事業所の更新を確認
   workflow_dispatch:
 
 concurrency:

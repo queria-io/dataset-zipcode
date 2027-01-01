@@ -43,6 +43,13 @@ def main():
     if not result.success:
         raise SystemExit("dbt run failed")
 
+    # 原典との全件比較を通ったときだけ公開用のメタデータを生成する。
+    result = dbt.invoke(["test", "--select", "path:tests/postal_addresses.sql"])
+    if not result.success or not result.result.results or any(
+        test.status != "pass" for test in result.result.results
+    ):
+        raise SystemExit("Postal address reconciliation did not pass")
+
     result = dbt.invoke(["docs", "generate"])
     if not result.success:
         raise SystemExit("dbt docs generate failed")
