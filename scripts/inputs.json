@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "git": true,
+  "https": [
+    "https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip"
+  ]
+}
