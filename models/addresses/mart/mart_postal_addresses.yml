@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: mart_postal_addresses
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: postal_code
+        data_type: VARCHAR
+      - name: local_government_code
+        data_type: VARCHAR
+      - name: kind
+        data_type: VARCHAR
+      - name: prefecture
+        data_type: VARCHAR
+      - name: city
+        data_type: VARCHAR
+      - name: town
+        data_type: VARCHAR
+      - name: town_raw
+        data_type: VARCHAR
+      - name: prefecture_kana
+        data_type: VARCHAR
+      - name: city_kana
+        data_type: VARCHAR
+      - name: town_kana
+        data_type: VARCHAR
+      - name: building
+        data_type: VARCHAR
+      - name: floor
+        data_type: VARCHAR
+      - name: office_name
+        data_type: VARCHAR
+      - name: office_name_kana
+        data_type: VARCHAR
+      - name: address_detail
+        data_type: VARCHAR

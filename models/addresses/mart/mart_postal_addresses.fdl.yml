@@ -1,0 +1,78 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: addresses.postal_addresses
+title:
+  ja: 町域と事業所の郵便番号
+  en: Postal codes for towns and offices
+description:
+  ja: 住所と事業所の個別番号から、廃止を除く全候補を収録します。kind は町域・ビルが area、大口事業所が office、私書箱が po_box です。町域の注記と階の原文は town_raw に残します。事業所の住所カナと、地階・階層不明の階は null です。
+  en: Includes all active entries for towns and buildings (area), large offices (office), and private mailboxes (po_box). The town_raw field preserves notes and floor labels. Office address readings and basement or unknown floor numbers are null.
+topics:
+- 郵便番号
+- 住所
+- 事業所
+sources:
+- utf-zip
+- office-zip
+columns:
+- name: postal_code
+  title:
+    ja: 郵便番号
+    en: Postal code
+  entity: jp.postal_code
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: kind
+  title:
+    ja: 種別
+    en: Record type
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture
+- name: city
+  title:
+    ja: 市区町村名
+    en: Municipality
+- name: town
+  title:
+    ja: 町域名
+    en: Town
+- name: town_raw
+  title:
+    ja: 町域名の原文
+    en: Original town field
+- name: prefecture_kana
+  title:
+    ja: 都道府県名カナ
+    en: Prefecture in katakana
+- name: city_kana
+  title:
+    ja: 市区町村名カナ
+    en: Municipality in katakana
+- name: town_kana
+  title:
+    ja: 町域名カナ
+    en: Town in katakana
+- name: building
+  title:
+    ja: 建物名
+    en: Building
+- name: floor
+  title:
+    ja: 階
+    en: Floor
+- name: office_name
+  title:
+    ja: 事業所名
+    en: Office name
+- name: office_name_kana
+  title:
+    ja: 事業所名カナ
+    en: Office name in katakana
+- name: address_detail
+  title:
+    ja: 小字名・丁目・番地等
+    en: Office address details

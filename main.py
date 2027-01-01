@@ -8,16 +8,27 @@ from pathlib import Path
 from dbt.cli.main import dbtRunner
 
 URL = "https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip"
-CSV = Path("data/utf_ken_all.csv")
+OFFICE_URL = "https://www.post.japanpost.jp/service/search/zipcode/download/office/zip/jigyosyo.zip"
+
+
+def extract(body: bytes, filename: str, encoding: str) -> None:
+    """配布元のファイル名の大小文字を吸収し、文字コードを UTF-8 にそろえる。"""
+    with zipfile.ZipFile(io.BytesIO(body)) as archive:
+        [member] = [name for name in archive.namelist() if name.lower() == filename]
+        csv = archive.read(member).decode(encoding)
+    if not csv.strip():
+        raise ValueError(f"Empty postal data: {filename}")
+    Path("data").mkdir(exist_ok=True)
+    Path("data", filename).write_text(csv, encoding="utf-8")
 
 
 def download() -> None:
-    """日本郵便の ZIP を取得し、中の CSV を data/ に展開する。"""
-    with urllib.request.urlopen(URL, timeout=300) as res:
-        body = res.read()
-    CSV.parent.mkdir(exist_ok=True)
-    with zipfile.ZipFile(io.BytesIO(body)) as z:
-        CSV.write_bytes(z.read(CSV.name))
+    for url, filename, encoding in (
+        (URL, "utf_ken_all.csv", "utf-8"),
+        (OFFICE_URL, "jigyosyo.csv", "cp932"),
+    ):
+        with urllib.request.urlopen(url, timeout=300) as res:
+            extract(res.read(), filename, encoding)
 
 
 def main():

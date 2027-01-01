@@ -41,7 +41,23 @@ WHERE postal_code = '1910011';
 
 - 1 つの郵便番号が複数の町域にまたがると複数行になります。郵便番号で結合するときは、`local_government_code` の重複を除くか `has_multiple_towns` を確認してください
 - 町域が「以下に掲載がない場合」の行は、その市区町村の既定の郵便番号です
-- 事業所の個別郵便番号は収録していません
+- 事業所の個別郵便番号は次の表で引けます
+
+## 町域と事業所の郵便番号
+
+`addresses.postal_addresses` は住所の郵便番号に[日本郵便の事業所の個別郵便番号](https://www.post.japanpost.jp/service/search/zipcode/download/office/index-zip.html)を加えた表です。[配布元の説明](https://www.post.japanpost.jp/service/search/zipcode/download/office/readme.html)で大口事業所個別番号データの自由な配布が認められています。掲載を希望しない事業所と料金受取人払の番号は含まれません。
+
+```sql
+SELECT postal_code, kind, prefecture, city, town, address_detail, building, floor,
+       office_name, town_raw
+FROM zipcode.addresses.postal_addresses
+WHERE postal_code = '1630501';
+```
+
+- 廃止行を除いた原典の1行につき1行を収録します。同じ番号に複数の候補がある場合もすべて残します。種別は町域とビルが `area`、大口事業所が `office`、私書箱が `po_box` です。
+- 原文は `town_raw` です。住所の `town` と `town_kana` は括弧内の注記を除きます。「以下に掲載がない場合」、市区町村名の直後に番地が続く場合、市区町村の全域を指す場合は null です。
+- 階のある行では同じ市区町村で漢字とカナの両方が先頭から一致する最長の町域名を選び、残りを建物名と階に分けます。町域が特定できないときは町域と建物名が、地階・階層不明のときは階が null です。
+- 事業所は原典の小字・丁目・番地等を `address_detail` に、事業所名と半角カナを `office_name` と `office_name_kana` に収録します。住所のカナ、建物名と階の分割値はありません。
 
 ## テスト
 
