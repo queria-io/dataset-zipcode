@@ -36,6 +36,11 @@
       "id": "utf-zip",
       "title": "郵便番号データダウンロード（日本郵便）",
       "url": "https://www.post.japanpost.jp/zipcode/dl/utf-zip.html"
+    },
+    {
+      "id": "office-zip",
+      "title": "事業所の個別郵便番号（日本郵便）",
+      "url": "https://www.post.japanpost.jp/service/search/zipcode/download/office/index-zip.html"
     }
   ],
   "contributors": [

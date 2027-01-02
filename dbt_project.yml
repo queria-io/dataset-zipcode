@@ -24,6 +24,9 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+        mart_postal_addresses:
+          +pre-hook:
+            - "CALL zipcode.set_option('parquet_row_group_size', 4096, schema => 'addresses')"
 
 vars:
   public_names: true
